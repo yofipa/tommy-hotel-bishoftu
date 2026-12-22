@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tommy International Hotel Bishoftu | ቶሚ ኢንተርናሽናል ሆቴል ቢሾፍቱ</title>
+  <meta name="description" content="Tommy International Hotel in Bishoftu, Ethiopia. Clean rooms, conference halls, secure parking, Telebirr payment, and direct booking via phone or Telegram." />
+  <style>
+    :root {
+      --primary: #0f3d3e;
+      --accent: #d4a373;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 61, 62, 0.96);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .brand { font-weight: 700; font-size: 1rem; letter-spacing: 0.3px; }
+    .lang-btn {
+      background: var(--accent);
+      color: #111;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f3d3e 0%, #1b5e5f 100%);
+      color: #fff;
+      padding: 44px 20px 36px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 1.75rem; margin-bottom: 10px; line-height: 1.25; }
+    .hero p {
+      max-width: 540px;
+      margin: 0 auto 22px;
+      color: #e5e7eb;
+      font-size: 0.95rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: var(--accent); color: #111; }
+    .btn-outline { border: 1.5px solid rgba(255,255,255,0.6); color: #fff; }
+
+    /* Container */
+    .container { max-width: 820px; margin: 0 auto; padding: 22px 16px 40px; }
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin: 24px 0 12px;
+      font-weight: 800;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 6px; color: var(--primary); }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Info Strip */
+    .info-list {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .info-item { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
+    .info-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-label { color: var(--muted); font-weight: 600; }
+    .info-val { font-weight: 700; text-align: right; }
+
+    /* Social Hub */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .social-btn {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+    .social-btn.tg { border-left: 4px solid #0088cc; }
+    .social-btn.wa { border-left: 4px solid #25d366; }
+    .social-btn.tt { border-left: 4px solid #111111; }
+    .social-btn.fb { border-left: 4px solid #1877f2; }
+    .social-btn.gm { border-left: 4px solid #ea4335; }
+
+    /* Review Box */
+    .review-box {
+      margin-top: 24px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+    }
+    .review-box h3 { color: #92400e; margin-bottom: 6px; font-size: 1.05rem; }
+    .review-box p { font-size: 0.88rem; color: #78350f; margin-bottom: 12px; }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">🏨 Tommy International Hotel</div>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">አማርኛ</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="badge" data-en="📍 Bishoftu, Ethiopia • Open 24/7" data-am="📍 ቢሾፍቱ፣ ኢትዮጵያ • 24 ሰዓት ክፍት">📍 Bishoftu, Ethiopia • Open 24/7</div>
+    <h1 data-en="Tommy International Hotel Bishoftu" data-am="ቶሚ ኢንተርናሽናል ሆቴል ቢሾፍቱ">Tommy International Hotel Bishoftu</h1>
+    <p data-en="Your comfortable weekend getaway, family stay, and corporate event destination in Bishoftu—just a short drive from Addis Ababa."
+       data-am="ከአዲስ አበባ በቅርብ ርቀት ላይ የሚገኝ ምቹ የቅዳሜና እሁድ ማረፊያ፣ የቤተሰብ ቆይታ እና የስብሰባ አዳራሽ።">
+      Your comfortable weekend getaway, family stay, and corporate event destination in Bishoftu—just a short drive from Addis Ababa.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="tel:+251911915681" data-en="📞 Call Reception" data-am="📞 ሪሴፕሽን ይደውሉ">📞 Call Reception</a>
+      <a class="btn btn-outline" href="https://maps.app.goo.gl/3zgY8d5kfYWC9bQNA?g_st=ac" target="_blank" data-en="📍 Google Maps Directions" data-am="📍 የGoogle Maps አቅጣጫ">📍 Google Maps Directions</a>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Services -->
+    <h2 class="section-title" data-en="Our Services" data-am="የምንሰጣቸው አገልግሎቶች">Our Services</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 data-en="🛏️ Guest Rooms" data-am="🛏️ የእንግዳ ማረፊያ ክፍሎች">🛏️ Guest Rooms</h3>
+        <p data-en="Standard and Deluxe rooms designed for weekend travelers, couples, and families." data-am="ለቅዳሜና እሁድ እንግዶች፣ ለጥንዶች እና ለቤተሰብ የተዘጋጁ ምቹ ክፍሎች።">Standard and Deluxe rooms designed for weekend travelers, couples, and families.</p>
+      </div>
+      <div class="card">
+        <h3 data-en="🏢 Conference & Events" data-am="🏢 የስብሰባና የዝግጅት አዳራሽ">🏢 Conference & Events</h3>
+        <p data-en="Spacious halls for corporate workshops, retreats, and family celebrations." data-am="ለድርጅት ስብሰባዎች፣ ወርክሾፖች እና ለቤተሰብ ዝግጅቶች የሚሆኑ አዳራሾች።">Spacious halls for corporate workshops, retreats, and family celebrations.</p>
+      </div>
+      <div class="card">
+        <h3 data-en="🚗 24/7 Secure Parking" data-am="🚗 24 ሰዓት አስተማማኝ ፓርኪንግ">🚗 24/7 Secure Parking</h3>
+        <p data-en="Free, spacious on-site parking with round-the-clock security guards." data-am="በ24 ሰዓት ጥበቃ የሚጠበቅ ሰፊና ነጻ የመኪና ማቆሚያ።">Free, spacious on-site parking with round-the-clock security guards.</p>
+      </div>
+      <div class="card">
+        <h3 data-en="💳 Easy Local Payments" data-am="💳 ቀላል የክፍያ አማራጮች">💳 Easy Local Payments</h3>
+        <p data-en="Pay seamlessly via Telebirr, CBE Birr, bank transfer, or cash at reception." data-am="በቴሌብር፣ CBE Birr፣ የባንክ ዝውውር ወይም በጥሬ ገንዘብ በቀላሉ ይክፈሉ።">Pay seamlessly via Telebirr, CBE Birr, bank transfer, or cash at reception.</p>
+      </div>
+    </div>
+
+    <!-- Quick Hotel Info -->
+    <h2 class="section-title" data-en="Quick Information" data-am="ፈጣን መረጃ">Quick Information</h2>
+    <div class="info-list">
+      <div class="info-item">
+        <span class="info-label" data-en="Location" data-am="አድራሻ">Location</span>
+        <span class="info-val" data-en="Bishoftu, Oromia, Ethiopia" data-am="ቢሾፍቱ፣ ኦሮሚያ፣ ኢትዮጵያ">Bishoftu, Oromia, Ethiopia</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label" data-en="Phone" data-am="ስልክ ቁጥር">Phone</span>
+        <span class="info-val"><a href="tel:+251911915681">091 191 5681</a></span>
+      </div>
+      <div class="info-item">
+        <span class="info-label" data-en="Front Desk Hours" data-am="የስራ ሰዓት">Front Desk Hours</span>
+        <span class="info-val" data-en="Open 24 Hours / 7 Days" data-am="24 ሰዓት / 7 ቀን ክፍት">Open 24 Hours / 7 Days</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label" data-en="Wi-Fi & Parking" data-am="ዋይፋይ እና ፓርኪንግ">Wi-Fi & Parking</span>
+        <span class="info-val" data-en="Available Free for Guests" data-am="ለእንግዶች በነጻ ይገኛል">Available Free for Guests</span>
+      </div>
+    </div>
+
+    <!-- Social Media & Direct Contact Hub -->
+    <h2 class="section-title" data-en="Connect With Us" data-am="በሶሻል ሚዲያ ያግኙን">Connect With Us</h2>
+    <div class="social-grid">
+      <a class="social-btn tg" href="https://t.me/YourHotelBotOrChannel" target="_blank">✈️ Telegram</a>
+      <a class="social-btn wa" href="https://wa.me/251911915681" target="_blank">💬 WhatsApp</a>
+      <a class="social-btn tt" href="https://www.tiktok.com/" target="_blank">🎵 TikTok</a>
+      <a class="social-btn fb" href="https://www.facebook.com/" target="_blank">📘 Facebook</a>
+      <a class="social-btn gm" href="https://maps.app.goo.gl/3zgY8d5kfYWC9bQNA?g_st=ac" target="_blank">📍 Google Maps</a>
+    </div>
+
+    <!-- Google Review CTA -->
+    <div class="review-box">
+      <h3 data-en="⭐ Stayed With Us Recently?" data-am="⭐ በቅርቡ እኛ ጋር አርፈዋል?">⭐ Stayed With Us Recently?</h3>
+      <p data-en="Your feedback helps us serve you better. Leave us a quick review on Google Maps!"
+         data-am="የእርስዎ አስተያየት አገልግሎታችንን እንድናሻሽል ይረዳናል። በGoogle Maps ላይ አስተያየትዎን ያጋሩን!">
+        Your feedback helps us serve you better. Leave us a quick review on Google Maps!
+      </p>
+      <a class="btn btn-gold" href="https://maps.app.goo.gl/3zgY8d5kfYWC9bQNA?g_st=ac" target="_blank" data-en="⭐ Leave a Google Review" data-am="⭐ Google ላይ አስተያየት ይስጡ">⭐ Leave a Google Review</a>
+    </div>
+
+  </main>
+
+  <footer>
+    © <span id="yr"></span> Tommy International Hotel Bishoftu. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    let currentLang = "en";
+    function toggleLang() {
+      currentLang = currentLang === "en" ? "am" : "en";
+      document.getElementById("langToggle").textContent = currentLang === "en" ? "አማርኛ" : "English";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute("data-" + currentLang);
+      });
+    }
+  </script>
+</body>
+</html>
